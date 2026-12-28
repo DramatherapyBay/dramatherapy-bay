@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>实用资源 - 戏剧治疗湾有限公司</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] } } } }
+  </script>
+  <style>
+    .bg-gradient-btn { background: linear-gradient(135deg, #10B981 0%, #A855F7 100%); }
+    .text-gradient { background: linear-gradient(135deg, #059669 0%, #7C3AED 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .bg-calm-gradient { background: linear-gradient(180deg, #F8FAFC 0%, #F0FDF4 50%, #FAF5FF 100%); }
+
+    /* Scroll Animation Transition States */
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      will-change: opacity, transform;
+    }
+    .scroll-animate.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+  <!-- Header / Navigation (Standardized exactly to zh-contact.html style) -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="zh-cn-index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="Untitled design (2).png" alt="戏剧治疗湾标志" class="h-14 sm:h-16 w-auto object-contain py-1">
+        <div>
+          <span class="text-base sm:text-lg font-bold text-gray-900 tracking-tight block leading-none">戏剧治疗湾</span>
+          <span class="text-[10px] text-gray-500 font-medium">有限公司</span>
+        </div>
+      </a>
+      
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-2.5 lg:gap-4 text-xs lg:text-sm font-semibold text-gray-600">
+        <a href="zh-cn-index.html" class="hover:text-emerald-600 transition">主页</a>
+        <a href="zh-cn-about-dramatherapy.html" class="hover:text-emerald-600 transition whitespace-nowrap">关于戏剧治疗</a>
+        <a href="zh-cn-about-lily.html" class="hover:text-emerald-600 transition whitespace-nowrap">关于 Lily</a>
+        <a href="zh-cn-services.html" class="hover:text-emerald-600 transition">服务</a>
+        <a href="zh-cn-innovation.html" class="hover:text-emerald-600 transition">创新发展</a>
+        <a href="zh-cn-resources.html" class="text-emerald-600 font-bold whitespace-nowrap">资源</a>
+        <a href="zh-cn-contact.html" class="hover:text-emerald-600 transition whitespace-nowrap">联系我们</a>
+        <span class="text-gray-300">|</span>
+        <a href="zh-resources.html" class="text-gray-500 hover:text-emerald-600 transition font-bold">繁</a>
+        <a href="resources.html" class="text-gray-500 hover:text-emerald-600 transition font-bold">EN</a>
+      </nav>
+      
+      <a href="zh-cn-contact.html" class="hidden sm:inline-flex shrink-0 px-3.5 py-2 rounded-full text-xs font-bold text-white bg-gradient-btn shadow-md hover:opacity-95 transition whitespace-nowrap">预约咨询</a>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" aria-label="切换导航选单" class="md:hidden p-2 rounded-lg text-gray-600 hover:text-emerald-600 hover:bg-slate-100 transition">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 px-4 pt-2 pb-6 space-y-3">
+      <a href="zh-cn-index.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">主页</a>
+      <a href="zh-cn-about-dramatherapy.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">关于戏剧治疗</a>
+      <a href="zh-cn-about-lily.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">关于 Lily</a>
+      <a href="zh-cn-services.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">服务</a>
+      <a href="zh-cn-innovation.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">创新发展</a>
+      <a href="zh-cn-resources.html" class="block py-2 text-base font-bold text-emerald-600">资源</a>
+      <a href="zh-cn-contact.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">联系我们</a>
+      <div class="pt-2 border-t border-gray-100 flex items-center gap-3">
+        <span class="text-xs text-gray-500 font-medium">切换语言：</span>
+        <a href="zh-resources.html" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">繁體中文</a>
+        <a href="resources.html" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">English</a>
+      </div>
+      <a href="zh-cn-contact.html" class="block text-center mt-4 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-btn shadow-md">预约咨询</a>
+    </div>
+  </header>
+
+  <main class="bg-calm-gradient py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 max-w-3xl mx-auto scroll-animate">
+      <span class="text-emerald-600 font-bold uppercase tracking-wider text-xs bg-emerald-50 px-3 py-1 rounded-full">实用资源</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-3 mb-4">实用 <span class="text-gradient">资源</span></h1>
+      <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+        在这里，你可以找到免费下载的教育及自助资料，以及各专业机构和心理健康支持服务的信息，帮助你进一步认识心理健康、学习自我关怀，并找到合适的支持。
+      </p>
+    </div>
+
+    <!-- Free Downloads Grid -->
+    <div class="mb-16 scroll-animate">
+      <h2 class="text-xl font-bold text-gray-900 mb-6 text-center">免费下载</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full inline-block mb-3">PDF 指南</span>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">认识戏剧治疗</h3>
+            <p class="text-sm text-gray-500 mb-6">为初次接触戏剧治疗的人而设，简介戏剧治疗的理念、运作方式，以及适合哪些人。</p>
+          </div>
+          <a href="introduction-to-dramatherapy.pdf" download class="w-full text-center py-2.5 rounded-xl text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition">下载 PDF</a>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full inline-block mb-3">PDF 指南</span>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">自我照顾与身心健康策略</h3>
+            <p class="text-sm text-gray-500 mb-6">提供实用的自助技巧和日常策略，帮助你照顾心理健康、调节情绪，促进身心健康。</p>
+          </div>
+          <a href="self-care-strategies.pdf" download class="w-full text-center py-2.5 rounded-xl text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition">下载 PDF</a>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full inline-block mb-3">PDF 指南</span>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">创意表达练习</h3>
+            <p class="text-sm text-gray-500 mb-6">简单易做的创意练习，让你在家也能尝试，用不同方式表达情绪、探索内心感受，加深自我认识。</p>
+          </div>
+          <a href="creative-expression-exercises.pdf" download class="w-full text-center py-2.5 rounded-xl text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition">下载 PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Professional Resources & Links -->
+    <div class="bg-white rounded-3xl p-8 sm:p-12 border border-gray-100 shadow-sm mb-16 scroll-animate">
+      <h2 class="text-2xl font-bold text-gray-900 mb-2 text-center">专业机构及支持资源</h2>
+      <p class="text-sm text-gray-500 text-center mb-10">以下整理了一些专业组织、法定监管机构和心理健康支持服务的网站，让你进一步了解相关信息，并找到合适的支持。</p>
+     
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Professional Organizations 1 -->
+        <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full inline-block mb-2">专业组织</span>
+            <h3 class="font-bold text-gray-900 text-lg mb-2">英国戏剧治疗师协会（British Association of Dramatherapists，BADth）</h3>
+            <p class="text-sm text-gray-600 mb-4">英国戏剧治疗师的专业组织，提供戏剧治疗专业、业界发展，以及如何寻找合资格治疗师的信息。</p>
+          </div>
+          <a href="https://www.badth.org.uk" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-bold text-sm inline-flex items-center gap-1 hover:underline">浏览网站 &rarr;</a>
+        </div>
+
+        <!-- Professional Organizations 2 -->
+        <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full inline-block mb-2">专业组织</span>
+            <h3 class="font-bold text-gray-900 text-lg mb-2">北美戏剧治疗协会（North American Drama Therapy Association，NADTA）</h3>
+            <p class="text-sm text-gray-600 mb-4">北美地区的戏剧治疗专业组织，提供专业信息、培训和相关资源。</p>
+          </div>
+          <a href="https://www.nadta.org" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-bold text-sm inline-flex items-center gap-1 hover:underline">浏览网站 &rarr;</a>
+        </div>
+
+        <!-- Regulatory Bodies -->
+        <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-purple-700 bg-purple-100 px-2.5 py-0.5 rounded-full inline-block mb-2">专业监管机构</span>
+            <h3 class="font-bold text-gray-900 text-lg mb-2">英国健康与护理专业委员会（Health and Care Professions Council，HCPC）</h3>
+            <p class="text-sm text-gray-600 mb-4">英国的法定专业监管机构，负责监管包括艺术治疗师在内的多个医疗及护理专业，确保从业人员符合专业标准，并保障公众利益。</p>
+          </div>
+          <a href="https://www.hcpc-uk.org" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-bold text-sm inline-flex items-center gap-1 hover:underline">浏览网站 &rarr;</a>
+        </div>
+
+        <!-- Mental Health Support -->
+        <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full inline-block mb-2">心理健康支持</span>
+            <h3 class="font-bold text-gray-900 text-lg mb-2">Mind — 英国心理健康慈善机构</h3>
+            <p class="text-sm text-gray-600 mb-4">英国主要的心理健康慈善机构之一，为面对心理健康困难的人提供信息、支持和权益倡导服务。</p>
+          </div>
+          <a href="https://www.mind.org.uk" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-bold text-sm inline-flex items-center gap-1 hover:underline">浏览网站 &rarr;</a>
+        </div>
+
+        <!-- Eating Disorder Support -->
+        <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-pink-700 bg-pink-100 px-2.5 py-0.5 rounded-full inline-block mb-2">饮食失调支持</span>
+            <h3 class="font-bold text-gray-900 text-lg mb-2">Beat — 英国饮食失调慈善机构</h3>
+            <p class="text-sm text-gray-600 mb-4">为受饮食失调影响的人及其家人提供信息、支持和相关资源，帮助他们认识饮食失调，并寻求适当的帮助。</p>
+          </div>
+          <a href="https://www.beateatingdisorders.org.uk" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-bold text-sm inline-flex items-center gap-1 hover:underline">浏览网站 &rarr;</a>
+        </div>
+
+        <!-- Autism Support -->
+        <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full inline-block mb-2">自闭症支持</span>
+            <h3 class="font-bold text-gray-900 text-lg mb-2">National Autistic Society — 英国自闭症协会</h3>
+            <p class="text-sm text-gray-600 mb-4">英国主要的自闭症慈善及支持组织，为自闭症人士及其家人提供信息、支持服务和相关资源。</p>
+          </div>
+          <a href="https://www.autism.org.uk" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-bold text-sm inline-flex items-center gap-1 hover:underline">浏览网站 &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Usage Notice Section -->
+    <div class="bg-white rounded-3xl p-8 sm:p-10 border border-gray-100 shadow-sm scroll-animate text-center">
+      <h3 class="text-lg font-bold text-gray-900 mb-3">使用资源须知</h3>
+      <p class="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-3xl mx-auto text-left">
+        本页的信息和下载资料仅供教育及参考之用，不能取代个别化的专业评估、心理治疗或医疗建议。外部机构提供的服务和信息由有关机构自行管理，建议你直接向该机构查询最新资料。
+      </p>
+    </div>
+  </main>
+
+  <footer class="bg-sky-50/80 backdrop-blur-md text-gray-600 py-12 border-t border-sky-100 text-center text-xs">
+    <p>&copy; 2026 戏剧治疗湾有限公司 | 电话：01223 912627 | 电邮：dramatherapybay@gmail.com</p>
+  </footer>
+
+  <!-- Scroll Animation Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          } else {
+            entry.target.classList.remove('is-visible');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.scroll-animate').forEach(el => {
+        observer.observe(el);
+      });
+    });
+
+    // Mobile Navigation Toggle
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', function() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
