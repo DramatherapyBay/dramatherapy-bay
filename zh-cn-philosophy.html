@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>戏剧治疗湾的理念 - 戏剧治疗湾有限公司</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      will-change: opacity, transform;
+    }
+    .scroll-animate.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bg-gradient-btn { background: linear-gradient(135deg, #10B981 0%, #A855F7 100%); }
+    .text-gradient { background: linear-gradient(135deg, #059669 0%, #7C3AED 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="zh-cn-index.html" class="flex items-center gap-3">
+        <img src="Untitled design (2).png" alt="戏剧治疗湾标志" class="h-16 sm:h-20 w-auto object-contain py-1">
+        <div>
+          <span class="text-xl font-bold text-gray-900 tracking-tight block leading-none">戏剧治疗湾</span>
+          <span class="text-xs text-gray-500 font-medium">有限公司</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-gray-600">
+        <a href="zh-cn-index.html" class="hover:text-emerald-600 transition">主页</a>
+        <a href="zh-cn-about-dramatherapy.html" class="hover:text-emerald-600 transition">关于戏剧治疗</a>
+        <a href="zh-cn-about-lily.html" class="hover:text-emerald-600 transition">关于 Lily</a>
+        <a href="zh-cn-services.html" class="hover:text-emerald-600 transition">服务</a>
+        <a href="zh-cn-resources.html" class="hover:text-emerald-600 transition">资源</a>
+        <a href="zh-cn-contact.html" class="hover:text-emerald-600 transition">联系我们</a>
+        <span class="text-gray-300">|</span>
+        <a href="zh-philosophy.html" class="text-gray-500 hover:text-emerald-600 transition font-bold">繁</a>
+        <a href="philosophy.html" class="text-gray-500 hover:text-emerald-600 transition font-bold">EN</a>
+      </nav>
+
+      <a href="zh-cn-contact.html" class="hidden sm:inline-flex px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-btn shadow-md hover:opacity-95 transition">预约咨询</a>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" aria-label="切换导航选单" class="md:hidden p-2 rounded-lg text-gray-600 hover:text-emerald-600 hover:bg-slate-100 transition">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 px-4 pt-2 pb-6 space-y-3">
+      <a href="zh-cn-index.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">主页</a>
+      <a href="zh-cn-about-dramatherapy.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">关于戏剧治疗</a>
+      <a href="zh-cn-about-lily.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">关于 Lily</a>
+      <a href="zh-cn-services.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">服务</a>
+      <a href="zh-cn-resources.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">资源</a>
+      <a href="zh-cn-contact.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">联系我们</a>
+      <div class="pt-2 border-t border-gray-100 flex items-center gap-3">
+        <span class="text-xs text-gray-500 font-medium">切换语言：</span>
+        <a href="zh-philosophy.html" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">繁體中文</a>
+        <a href="philosophy.html" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">English</a>
+      </div>
+      <a href="zh-cn-contact.html" class="block text-center mt-4 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-btn shadow-md">预约咨询</a>
+    </div>
+  </header>
+
+  <!-- Page Header Hero -->
+  <section class="py-16 lg:py-20 bg-gradient-to-b from-slate-50 to-white text-center scroll-animate">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4">
+        戏剧治疗湾的 <span class="text-gradient">理念</span>
+      </h1>
+      <p class="text-emerald-700 font-bold text-lg sm:text-xl">
+        一处让人停歇的海湾，一个探索自我的空间，一条通往前方的路。
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content Cards -->
+  <main class="py-12 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+      <!-- Card 1: The Sanctuary Metaphor -->
+      <div class="bg-slate-50/80 p-8 sm:p-10 rounded-3xl border border-slate-100 shadow-lg shadow-slate-100 scroll-animate">
+        <div class="space-y-4 text-gray-700 text-sm sm:text-base leading-relaxed">
+          <p>
+            戏剧治疗湾的理念，源自海岸边一处宁静而隐蔽的海湾——让船只得以暂时停泊、寻求庇护，并重新辨认方向，再继续航程。
+          </p>
+          <p>
+            这个意象也延伸出我们对人生的理解：在人生不同的处境中，学习何时调整步伐、何时放下、何时坚守，以及如何寻找属于自己的前行方向。
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2: Life Like Water / Be Water -->
+      <div class="bg-emerald-50/40 p-8 sm:p-10 rounded-3xl border border-emerald-100/60 shadow-lg shadow-slate-100 scroll-animate">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 mb-4">人生如水，时刻流动变化。</h2>
+        <div class="space-y-4 text-gray-700 text-sm sm:text-base leading-relaxed">
+          <p>
+            有时风平浪静，有时潮起潮落，也难免遇上意料之外的风浪。人生并不总是如我们所期望般发展，而有些事情，亦非我们所能掌控。
+          </p>
+          <p>
+            戏剧治疗湾的理念受到李小龙“<span class="font-semibold text-emerald-800">Be Water</span>”（如水）的哲学启发，重视灵活与适应的力量。水不会一味抗拒眼前的阻碍，而是能够顺势流动、转换方向，并寻找另一条出路。
+          </p>
+          <p>
+            在人生之中，这并不代表放弃自己的立场、失去界线，或对所有遭遇一概接受。相反，是学习辨别何时需要调整、何时应该停下来、何时可以放下，以及何时需要坚守自己的信念。
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3: Stoic Philosophy & Balance -->
+      <div class="bg-white p-8 sm:p-10 rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-100 scroll-animate">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 mb-4">在接纳与选择之间寻找平衡</h2>
+        <div class="space-y-4 text-gray-700 text-sm sm:text-base leading-relaxed">
+          <p>
+            这份对人生的理解，亦与斯多葛哲学（Stoicism）的思想相呼应，尤其是当中对于“能够掌控”与“无法掌控”之事的区分。
+          </p>
+          <p>
+            我们未必能够改变身处的环境、他人的行为，或已经发生的事情。然而，我们仍可以探索自己的价值观、看待事情的角度，以及面对不同处境时的回应，并重新思考应该将心力放在哪些事情上。
+          </p>
+          <p>
+            这并不是要压抑困难的情绪，亦不是假装一切安好，而是让自己的经历与感受有被理解和接纳的空间，同时逐步厘清自己希望如何面对和回应眼前的处境。
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 4: Conclusion Box -->
+      <div class="bg-gradient-to-br from-emerald-50 via-purple-50/30 to-slate-50 p-8 sm:p-10 rounded-3xl border border-emerald-100 shadow-xl shadow-slate-100 text-center scroll-animate">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-4">在探索中寻找属于自己的方向</h2>
+        <div class="space-y-4 text-gray-700 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto mb-8">
+          <p>
+            在戏剧治疗湾，我们相信，向前走并不一定代表要不断逼迫自己，也不需要事事都有答案。有时，真正的开始，是容许自己暂时停下来，聆听内心的声音，了解当下的需要。
+          </p>
+          <p>
+            通过治疗性的对话、创意表达与探索，我们希望提供一个让你重新连结自我、发掘不同角度，并探索更多可能性的空间。
+          </p>
+          <p class="font-medium text-emerald-900">
+            面对人生的种种挑战，从来没有唯一正确的走法，也不必循著别人的航线前行。你的人生旅程，始终由你自己走出。
+          </p>
+          <p class="text-base sm:text-lg font-bold text-gradient italic pt-2">
+            “我们未必能掌控每一道浪潮，但可以在探索中，寻找属于自己的航行方式。”
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-emerald-200/60">
+          <p class="text-sm font-bold text-gray-800 tracking-wide uppercase mb-6">
+            一处让人停歇的空间，一段探索自我的旅程，一条通往前方的路。
+          </p>
+          <a href="zh-cn-contact.html" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-white bg-gradient-btn shadow-lg hover:opacity-95 transition font-semibold text-sm">
+            联系我们
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-sky-50/80 backdrop-blur-md text-gray-600 py-12 border-t border-sky-100 text-center text-xs">
+    <p>&copy; 2026 戏剧治疗湾有限公司 | 电话：01223 912627 | 电邮：dramatherapybay@gmail.com</p>
+  </footer>
+
+  <!-- Scroll Animation Script & Mobile Menu Toggle -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          } else {
+            entry.target.classList.remove('is-visible');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.scroll-animate').forEach(el => {
+        observer.observe(el);
+      });
+    });
+
+    // Mobile Navigation Toggle
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', function() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
