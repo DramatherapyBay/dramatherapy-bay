@@ -1,1 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>戏剧治疗湾有限公司 - 专业戏剧治疗服务</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
+    .animate-fade-in-left { animation: fadeInLeft 0.8s ease-out forwards; }
+    .animate-fade-in-right { animation: fadeInRight 0.8s ease-out forwards; }
+    .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+
+    /* Scroll Animation Transition States */
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      will-change: opacity, transform;
+    }
+    .scroll-animate.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bg-gradient-btn { background: linear-gradient(135deg, #10B981 0%, #A855F7 100%); }
+    .text-gradient { background: linear-gradient(135deg, #059669 0%, #7C3AED 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .bg-hero-pattern { background: linear-gradient(180deg, #F0FDF4 0%, #F5F3FF 100%); }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+  <!-- Header / Navigation (Standardized exactly to zh-contact.html layout and styling) -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="zh-cn-index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="Untitled design (2).png" alt="戏剧治疗湾标志" class="h-14 sm:h-16 w-auto object-contain py-1">
+        <div>
+          <span class="text-base sm:text-lg font-bold text-gray-900 tracking-tight block leading-none">戏剧治疗湾</span>
+          <span class="text-[10px] text-gray-500 font-medium">有限公司</span>
+        </div>
+      </a>
+      
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-2.5 lg:gap-4 text-xs lg:text-sm font-semibold text-gray-600">
+        <a href="zh-cn-index.html" class="text-emerald-600 font-bold whitespace-nowrap">主页</a>
+        <a href="zh-cn-about-dramatherapy.html" class="hover:text-emerald-600 transition whitespace-nowrap">关于戏剧治疗</a>
+        <a href="zh-cn-about-lily.html" class="hover:text-emerald-600 transition whitespace-nowrap">关于 Lily</a>
+        <a href="zh-cn-services.html" class="hover:text-emerald-600 transition whitespace-nowrap">服务</a>
+        <a href="zh-cn-innovation.html" class="hover:text-emerald-600 transition whitespace-nowrap">创新发展</a>
+        <a href="zh-cn-resources.html" class="hover:text-emerald-600 transition whitespace-nowrap">资源</a>
+        <a href="zh-cn-contact.html" class="hover:text-emerald-600 transition whitespace-nowrap">联系我们</a>
+        <span class="text-gray-300">|</span>
+        <a href="zh-index.html" class="text-gray-500 hover:text-emerald-600 transition font-bold">繁</a>
+        <a href="index.html" class="text-gray-500 hover:text-emerald-600 transition font-bold">EN</a>
+      </nav>
+      
+      <a href="zh-cn-contact.html" class="hidden sm:inline-flex shrink-0 px-3.5 py-2 rounded-full text-xs font-bold text-white bg-gradient-btn shadow-md hover:opacity-95 transition whitespace-nowrap">预约咨询</a>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" aria-label="切换导航选单" class="md:hidden p-2 rounded-lg text-gray-600 hover:text-emerald-600 hover:bg-slate-100 transition">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 px-4 pt-2 pb-6 space-y-3">
+      <a href="zh-cn-index.html" class="block py-2 text-base font-bold text-emerald-600">主页</a>
+      <a href="zh-cn-about-dramatherapy.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">关于戏剧治疗</a>
+      <a href="zh-cn-about-lily.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">关于 Lily</a>
+      <a href="zh-cn-services.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">服务</a>
+      <a href="zh-cn-innovation.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">创新发展</a>
+      <a href="zh-cn-resources.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">资源</a>
+      <a href="zh-cn-contact.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">联系我们</a>
+      <div class="pt-2 border-t border-gray-100 flex items-center gap-3">
+        <span class="text-xs text-gray-500 font-medium">切换语言：</span>
+        <a href="zh-index.html" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">繁體中文</a>
+        <a href="index.html" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">English</a>
+      </div>
+      <a href="zh-cn-contact.html" class="block text-center mt-4 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-btn shadow-md">预约咨询</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative py-16 lg:py-24 bg-gradient-to-b from-slate-50 to-white scroll-animate">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Column: Text Content -->
+        <div class="lg:col-span-6 space-y-6">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight leading-tight">
+  戏剧治疗<span class="text-gradient">湾</span>
+</h1>
+          <p class="text-emerald-700 font-bold text-base sm:text-lg">
+            一个让你停一停、走进内心，重新找到前行方向的空间。
+          </p>
+          <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+            我们在剑桥及线上提供戏剧治疗与创意心理支持。在戏剧治疗湾，我们相信有些感受和经历，单靠语言并不容易说清楚。通过对话、创意探索和身体体验，我们营造一个细心、包容、不带评判的空间，让你梳理自己的经历、认识自己的情绪，并从不同角度重新看待自己。我们为个人、团体及机构提供多元服务，包括个性化治疗、创意身心健康工作坊，以及跨界合作项目。
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="zh-cn-contact.html" class="px-6 py-3.5 rounded-2xl text-sm font-semibold text-white bg-gradient-btn shadow-lg shadow-emerald-500/20 hover:shadow-xl hover:opacity-95 transform hover:-translate-y-0.5 transition duration-200 flex items-center gap-2">
+              预约免费初步咨询
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+            <a href="zh-cn-about-dramatherapy.html" class="px-6 py-3.5 rounded-2xl text-sm font-semibold text-gray-700 bg-white border border-slate-200 hover:bg-slate-50 shadow-sm transition">
+              了解更多
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Hero Image -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative mx-auto max-w-md lg:max-w-none p-2">
+            <img src="DSC01184-Enhanced-NR.jpg" alt="Lily Lau - 戏剧治疗师" class="w-full h-full object-cover rounded-3xl shadow-xl">
+            <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-emerald-100/50 rounded-full blur-2xl -z-10"></div>
+            <div class="absolute -top-6 -right-6 w-32 h-32 bg-purple-100/50 rounded-full blur-2xl -z-10"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- The Story Behind Dramatherapy Bay Section -->
+  <section class="py-16 bg-emerald-50/50 border-y border-emerald-100/60 scroll-animate">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Column: Ltd Logo -->
+        <div class="lg:col-span-4 flex justify-center">
+          <img src="Dramatherapy Bay Limited (4).png" alt="戏剧治疗湾有限公司标志" class="max-h-64 w-auto object-contain">
+        </div>
+
+        <!-- Right Column: Story Text -->
+        <div class="lg:col-span-8 space-y-4">
+          <h2 class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 bg-emerald-100/80 px-3 py-1 rounded-full inline-block">戏剧治疗湾背后的理念</h2>
+          <h3 class="text-base sm:text-xl md:text-2xl font-extrabold text-gray-900">一处可以停靠的海湾，一个认识自己的空间，一段重新出发的旅程。</h3>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+            海湾是一片平静、有遮蔽的水域，让船只在辽阔的海上有地方暂歇、整顿，为下一段航程做好准备。
+          </p>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+            这正是 Dramatherapy Bay 名称背后的灵感。
+          </p>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+            我们相信，治疗可以是一个让你暂时离开日常种种要求的空间。你可以慢下来，想一想生命中真正重要的事，也探索理解自己经历的不同方式。
+          </p>
+          <p class="text-sm sm:text-base leading-relaxed pt-1">
+            <a href="zh-cn-philosophy.html" class="font-bold text-emerald-700 hover:text-emerald-800 hover:underline transition">
+              探索我们的理念 →
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Services Quick Display Section -->
+  <section class="py-16 sm:py-24 bg-white relative scroll-animate">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3">我们的 <span class="text-gradient">服务</span></h2>
+        <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-2">通过不同方式认识自己、表达内心，发掘成长的可能。</h3>
+        <p class="text-gray-600 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
+          我们提供多元的治疗及创意服务，支持个人、团体和不同机构。每项服务都会根据参与者的需要、经历和目标作出调整，让支持更贴近每个人的处境。
+        </p>
+      </div>
+
+      <!-- Main Services Grid: Top 3 Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        
+        <!-- Card 1 -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-xl shadow-slate-100 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 text-center flex flex-col items-center">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-btn flex items-center justify-center text-white shadow-md mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">个人及团体戏剧治疗</h3>
+          <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">通过创意活动和人际互动，探索情绪、人际关系和生命经历。我们会运用对话、故事、意象、角色扮演及其他创意媒介，为你提供一条有别于单纯语言表达的途径，让你表达感受、反思经历，并找到属于自己的理解与意义。</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-xl shadow-slate-100 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 text-center flex flex-col items-center">
+          <div class="w-14 h-14 rounded-2xl bg-teal-500/10 text-teal-600 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">创意身心健康工作坊及培训</h3>
+          <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">为大学、学校及各类机构量身设计体验式工作坊，通过创意活动促进情绪健康、自我表达、人际连结和个人成长。</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-xl shadow-slate-100 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 text-center flex flex-col items-center">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">饮食失调专业治疗</h3>
+          <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">为面对饮食困难或饮食失调的人士提供心理支持，结合戏剧治疗、饮食失调认知行为治疗（CBT-T）及引导式自助治疗（GSH）。</p>
+        </div>
+
+      </div>
+
+      <!-- Main Services Grid: Bottom 2 Cards (Centered) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        
+        <!-- Card 4 -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-xl shadow-slate-100 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 text-center flex flex-col items-center">
+          <div class="w-14 h-14 rounded-2xl bg-purple-500/10 text-purple-600 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">专业发展及创意教练支持</h3>
+          <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">支持面对工作挑战、人生转变，或希望个人成长的人士。通过反思和创意探索，重新审视自己的处境、发掘自身优势，思考新的方向。</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-xl shadow-slate-100 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 text-center flex flex-col items-center">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">量身定制项目及合作计划</h3>
+          <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">与教育机构、慈善团体及社区组织携手策划和推行创意身心健康项目，回应不同群体的特定需要和共同目标。</p>
+        </div>
+
+      </div>
+
+      <!-- View All Services Button -->
+      <div class="text-center mt-12">
+        <a href="zh-cn-services.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-50 border border-slate-200 text-emerald-700 text-xs sm:text-sm font-semibold hover:bg-emerald-50 hover:border-emerald-200 transition">
+          浏览所有服务
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- What Our Clients Say Section -->
+  <section class="py-16 sm:py-24 bg-slate-50/60 border-t border-slate-100 scroll-animate">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">服务使用者的 <span class="text-gradient">分享</span></h2>
+        <p class="text-gray-600 text-sm sm:text-base mt-3">
+          每个人的治疗历程都不一样。以下分享，让我们看见服务使用者在治疗中的个人体验与转变。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Testimonial 1 -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-lg shadow-slate-200/50 hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 mb-4">★★★★★</div>
+            <p class="text-gray-600 text-sm italic leading-relaxed">
+              “与 Lily 合作的这段经历，为我带来了很大的转变。我感觉自己与内心、与身边的人有了更深的连结，也更能理解自己的情绪。”
+            </p>
+          </div>
+          <p class="text-xs font-semibold text-gray-400 mt-6">— 匿名服务使用者</p>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-lg shadow-slate-200/50 hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 mb-4">★★★★★</div>
+            <p class="text-gray-600 text-sm italic leading-relaxed">
+              “Lily 帮助我从不同角度看事情，也让我重新审视和挑战自己惯常的负面想法。现在的我感到更有力量，对自己也更有信心。”
+            </p>
+          </div>
+          <p class="text-xs font-semibold text-gray-400 mt-6">— 匿名服务使用者</p>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-lg shadow-slate-200/50 hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 mb-4">★★★★★</div>
+            <p class="text-gray-600 text-sm italic leading-relaxed">
+              “通过治疗中的创意艺术和故事探索，我终于可以安心地面对身体形象的困扰，以及内心的矛盾与挣扎。我感到自己的声音被倾听，也被接纳。”
+            </p>
+          </div>
+          <p class="text-xs font-semibold text-gray-400 mt-6">— 匿名服务使用者</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Bottom CTA Banner -->
+  <section class="py-16 bg-gradient-btn text-white text-center scroll-animate">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">准备好迈出第一步了吗？</h2>
+      <p class="text-white/90 text-sm sm:text-base max-w-xl mx-auto mb-8">
+        无论你正考虑接受治疗、想以创意方式探索身心健康，还是有意与我们发展合作项目，都欢迎随时联系我们。
+      </p>
+      <a href="zh-cn-contact.html" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white text-emerald-700 text-sm font-bold shadow-lg hover:bg-slate-50 transition transform hover:scale-105">
+        联系我们
+      </a>
+    </div>
+  </section>
+
+  <footer class="bg-sky-50/80 backdrop-blur-md text-gray-600 py-12 border-t border-sky-100 text-center text-xs">
+    <p>&copy; 2026 戏剧治疗湾有限公司 | 电话：01223 912627 | 电邮：dramatherapybay@gmail.com</p>
+  </footer>
+
+  <!-- Scroll Animation Script & Mobile Menu Toggle -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          } else {
+            entry.target.classList.remove('is-visible');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.scroll-animate').forEach(el => {
+        observer.observe(el);
+      });
+    });
+
+    // Mobile Navigation Toggle
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', function() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
