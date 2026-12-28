@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我们的服务 - 戏剧治疗湾有限公司</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .bg-gradient-btn { background: linear-gradient(135deg, #10B981 0%, #A855F7 100%); }
+    .text-gradient { background: linear-gradient(135deg, #059669 0%, #7C3AED 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .bg-calm-gradient { background: linear-gradient(180deg, #F8FAFC 0%, #F0FDF4 50%, #FAF5FF 100%); }
+
+    /* Scroll Animation Transition States */
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      will-change: opacity, transform;
+    }
+    .scroll-animate.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="zh-cn-index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="Untitled design (2).png" alt="Dramatherapy Bay Logo" class="h-14 sm:h-16 w-auto object-contain py-1">
+        <div>
+          <span class="text-base sm:text-lg font-bold text-gray-900 tracking-tight block leading-none">戏剧治疗湾</span>
+          <span class="text-[10px] text-gray-500 font-medium">有限公司</span>
+        </div>
+      </a>
+
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center gap-2.5 lg:gap-4 text-xs lg:text-sm font-semibold text-gray-600">
+  <a href="zh-cn-index.html" class="hover:text-emerald-600 transition whitespace-nowrap">主页</a>
+  <a href="zh-cn-about-dramatherapy.html" class="hover:text-emerald-600 transition whitespace-nowrap">关于戏剧治疗</a>
+  <a href="zh-cn-about-lily.html" class="hover:text-emerald-600 transition whitespace-nowrap">关于 Lily</a>
+  <a href="zh-cn-services.html" class="text-emerald-600 font-bold">服务</a>
+  <a href="zh-cn-innovation.html" class="hover:text-emerald-600 transition whitespace-nowrap">创新发展</a>
+  <a href="zh-cn-resources.html" class="hover:text-emerald-600 transition">资源</a>
+  <a href="zh-cn-contact.html" class="hover:text-emerald-600 transition whitespace-nowrap">联络我们</a>
+  <span class="text-gray-300">|</span>
+  <a href="zh-services.html" class="text-gray-500 hover:text-emerald-600 transition font-bold">繁</a>
+  <a href="services.html" class="text-gray-500 hover:text-emerald-600 transition font-bold">EN</a>
+</nav>
+
+      <a href="zh-cn-contact.html" class="hidden sm:inline-flex shrink-0 px-3.5 py-2 rounded-full text-xs font-bold text-white bg-gradient-btn shadow-md hover:opacity-95 transition whitespace-nowrap">预约咨询</a>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" aria-label="切换导航选单" class="md:hidden p-2 rounded-lg text-gray-600 hover:text-emerald-600 hover:bg-slate-100 transition">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 px-4 pt-2 pb-6 space-y-3">
+      <a href="zh-cn-index.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">主页</a>
+      <a href="zh-cn-about-dramatherapy.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">关于戏剧治疗</a>
+      <a href="zh-cn-about-lily.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">关于 Lily</a>
+      <a href="zh-cn-services.html" class="block py-2 text-base font-bold text-emerald-600">服务</a>
+      <a href="zh-cn-innovation.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">创新发展</a>
+      <a href="zh-cn-resources.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">资源</a>
+      <a href="zh-cn-contact.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">联络我们</a>
+      <div class="pt-2 border-t border-gray-100 flex items-center gap-3">
+        <span class="text-xs text-gray-500 font-medium">切换语言：</span>
+        <a href="zh-services.html" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">繁体中文</a>
+        <a href="services.html" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">English</a>
+      </div>
+      <a href="zh-cn-contact.html" class="block text-center mt-4 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-btn shadow-md">预约咨询</a>
+    </div>
+  </header>
+
+  <main class="bg-calm-gradient py-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Main Header -->
+    <div class="text-center max-w-3xl mx-auto mb-10 scroll-animate">
+      <h1 class="text-4xl font-extrabold text-gray-900 mb-3">我们的 <span class="text-gradient">服务</span></h1>
+      <p class="text-gray-600 text-base leading-relaxed mb-6">
+        以戏剧治疗及创意心理支援，陪伴你探索自我、面对挑战，并促进个人成长与情绪健康。
+      </p>
+
+      <h2 class="text-2xl font-bold text-gray-900 mb-2">核心服务</h2>
+      <p class="text-gray-600 text-sm">
+        我们提供多元化的专业戏剧治疗及创意支援服务，并会因应每个人的需要、目标及实际情况，度身调整合适的服务方式。
+      </p>
+    </div>
+
+    <!-- Four Main Categories in a Clean Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 scroll-animate">
+
+      <!-- Category 1 -->
+      <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 border border-emerald-100/60 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+        <div>
+          <div class="h-40 rounded-2xl overflow-hidden mb-6 bg-emerald-50">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" alt="个人及团体戏剧治疗" class="w-full h-full object-cover">
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mt-2 mb-3">个人及团体戏剧治疗</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-4">
+            透过创意方式进行心理治疗，探索情绪困扰、梳理困难经历，并促进自我理解及心理成长。
+          </p>
+          <ul class="text-xs text-emerald-800 space-y-1 mb-6 font-medium bg-emerald-50/50 p-4 rounded-xl border border-emerald-100/40">
+            <li>• <strong>个人治疗：</strong> 每节 50 分钟，一对一形式，可选择面谈、网上或电话进行。</li>
+            <li>• <strong>团体治疗：</strong> 每节 90 分钟，每组最多 6 人。</li>
+          </ul>
+        </div>
+        <a href="zh-cn-contact.html" class="w-full text-center py-3 rounded-full bg-emerald-50 text-emerald-700 font-bold text-sm hover:bg-emerald-100 transition">查询服务 &rarr;</a>
+      </div>
+
+      <!-- Category 2 -->
+      <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 border border-purple-100/60 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+        <div>
+          <div class="h-40 rounded-2xl overflow-hidden mb-6 bg-purple-50">
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800" alt="创意身心健康工作坊及培训" class="w-full h-full object-cover">
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mt-2 mb-3">创意身心健康工作坊及培训</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-4">
+            为大学、学校、教育机构及不同组织度身设计创意工作坊及体验式学习活动。
+          </p>
+          <p class="text-xs text-purple-900 italic font-semibold mb-6 bg-purple-50/60 p-4 rounded-xl border border-purple-100">
+            “工作坊可根据参与对象、活动目标、团体人数及可用时间作灵活设计，形式由单次活动至较长期的系列计划均可。”
+          </p>
+        </div>
+        <a href="zh-cn-contact.html" class="w-full text-center py-3 rounded-full bg-purple-50 text-purple-700 font-bold text-sm hover:bg-purple-100 transition">查询服务 &rarr;</a>
+      </div>
+
+      <!-- Category 3 -->
+      <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 border border-blue-100/60 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+        <div>
+          <div class="h-40 rounded-2xl overflow-hidden mb-6 bg-blue-50">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=800" alt="专业发展及创意教练支援" class="w-full h-full object-cover">
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mt-2 mb-3">专业发展及创意教练支援</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-4">
+            透过结构化的一对一教练形式，结合创意技巧，协助个人发掘自身潜能、面对职涯转变、厘清目标及规划未来方向。每节 60 分钟。
+          </p>
+          <p class="text-xs text-gray-500 mb-6 bg-gray-50 p-4 rounded-xl">
+            服务性质： 着重目标实践、个人发展及专业成长，并非心理治疗服务。
+          </p>
+        </div>
+        <a href="zh-cn-contact.html" class="w-full text-center py-3 rounded-full bg-blue-50 text-blue-700 font-bold text-sm hover:bg-blue-100 transition">查询服务 &rarr;</a>
+      </div>
+
+      <!-- Category 4 -->
+      <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 border border-amber-100/60 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+        <div>
+          <div class="h-40 rounded-2xl overflow-hidden mb-6 bg-amber-50">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800" alt="度身设计项目及合作计划" class="w-full h-full object-cover">
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mt-2 mb-3">度身设计项目及合作计划</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-4">
+            与教育机构、慈善团体及社区组织共同策画创意项目、社区外展活动及度身设计的身心健康计划。
+          </p>
+          <p class="text-xs text-amber-900 font-medium mb-6 bg-amber-50/60 p-4 rounded-xl border border-amber-100">
+            有意发展合作项目或社区计划？欢迎与我们交流想法，共同探索合作可能。
+          </p>
+        </div>
+        <a href="zh-cn-contact.html" class="w-full text-center py-3 rounded-full bg-amber-50 text-amber-700 font-bold text-sm hover:bg-amber-100 transition">洽谈合作 &rarr;</a>
+      </div>
+
+    </div>
+
+    <!-- Centered Specialized Treatment Section -->
+    <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-8 sm:p-12 border border-emerald-100/80 shadow-sm text-center scroll-animate">
+      <div class="max-w-2xl mx-auto mb-8">
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">饮食失调专业治疗</h2>
+        <p class="text-sm text-gray-600 leading-relaxed">以整合方式支援饮食失调的康复历程。我们采用多元而互相配合的治疗方式，结合三种不同的治疗取向，为面对饮食困难及饮食失调的人士提供个人化心理支援。治疗并非以减重为目标，而是着重协助个人逐步建立更健康、更具接纳性的饮食模式，以及与食物、身体和自我的关系。透过有系统的支援、治疗探索及实际可行的策略，我们希望协助个人理解及处理与饮食失调相关的情绪、心理及行为困难，逐步迈向康复。</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-left">
+        <div class="bg-slate-50/80 p-6 rounded-2xl border border-gray-100 shadow-sm">
+          <h3 class="font-bold text-gray-900 mb-2">戏剧治疗（Dramatherapy）</h3>
+          <p class="text-xs font-semibold text-emerald-700 mb-2">治疗时间及历程因应个人需要而定</p>
+          <p class="text-sm text-gray-600 leading-relaxed">戏剧治疗透过创意、想像、身体动作、故事、角色扮演及不同的表达方式，提供一个安全的空间，让人探索那些难以用言语表达的情绪、想法与经历。
+在饮食失调的治疗中，身体形象、对身体的感受，以及身体感官经验（例如饥饿、饱足和身体感觉）往往占有重要的位置。有些经历和感受未必容易直接说出来，甚至难以理解或整理。戏剧治疗让人可以透过非语言及创意的方式，逐步接触和探索这些经验，而不必急于用言语解释或为它们下定论。
+
+透过这个过程，个人可以逐渐提升情绪及身体觉察、加深自我理解，并探索自己与身体、食物、身份认同及他人之间的关系，发掘不同的表达、理解和应对方式。</p>
+        </div>
+        <div class="bg-slate-50/80 p-6 rounded-2xl border border-gray-100 shadow-sm">
+          <h3 class="font-bold text-gray-900 mb-2">饮食失调认知行为治疗（CBT-T）</h3>
+          <p class="text-xs font-semibold text-emerald-700 mb-2">有结构的循证治疗取向 · 通常为十节</p>
+          <p class="text-sm text-gray-600 leading-relaxed">CBT-T 是一种具结构及研究基础的治疗方式，协助个人理解及处理影响和维持饮食困难的思想、信念、情绪与行为模式。治疗过程会探索并逐步挑战与食物、体重、身体形象及自我价值有关的不利信念及惯常思考模式。治疗亦着重建立规律的饮食习惯，以及发展更健康的情绪调适及应对策略。通常会鼓励参与者在两节治疗之间完成相关练习或课后任务，将治疗中学到的技巧应用于日常生活。</p>
+        </div>
+        <div class="bg-slate-50/80 p-6 rounded-2xl border border-gray-100 shadow-sm">
+          <h3 class="font-bold text-gray-900 mb-2">引导式自助治疗（Guided Self-Help，GSH）</h3>
+          <p class="text-xs font-semibold text-emerald-700 mb-2">有系统的支援方式 · 通常为 10–12 节</p>
+          <p class="text-sm text-gray-600 leading-relaxed">透过具研究基础的自助教材，配合定期的治疗指导、跟进及鼓励，协助个人逐步理解自己的饮食困难。治疗会着重建立较稳定及规律的饮食模式、追踪个人进展，并透过循序渐进及可实践的小步骤，逐步作出改变。</p>
+        </div>
+      </div>
+
+      <!-- Virtual Reality (VR) in Therapeutic Practice Section -->
+      <div class="bg-emerald-50/50 p-6 sm:p-8 rounded-2xl border border-emerald-100 mb-8 shadow-sm">
+        <h3 class="font-bold text-gray-900 text-lg mb-3 text-center">虚拟实境（VR）于治疗中的应用</h3>
+        <div class="space-y-3 text-sm text-gray-600 leading-relaxed text-left">
+          <p>我们关注沉浸式科技如何与心理治疗及创意治疗方式互相配合，并持续探索虚拟实境（Virtual Reality，VR）在治疗实践中的应用潜力。</p>
+          <p>在合适的情况下，治疗师可按个人需要，将引导式 VR 体验作为可选择的辅助工具，融入治疗过程之中。这项工具可配合不同治疗取向使用，包括戏剧治疗、饮食失调认知行为治疗（CBT-T）及引导式自助治疗（GSH）。</p>
+          <p>视乎个人的需要及治疗目标，VR 体验或可提供额外的探索机会，协助个人留意感官经验、练习安定身心、促进放松，以及探索情绪调节的方式。</p>
+          <p>是否使用 VR，会与每位服务使用者事先讨论，并根据其个人喜好、适用性及舒适程度作个别考虑。VR 并非独立的治疗方式，亦不会取代治疗关系或原有的治疗取向，而是按需要选用的辅助资源。</p>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-emerald-50 via-purple-50/40 to-emerald-50 p-6 rounded-2xl border border-emerald-100 text-center shadow-sm">
+        <h4 class="font-bold text-gray-900 mb-1">整合式饮食失调治疗</h4>
+        <p class="text-sm text-gray-600 max-w-2xl mx-auto leading-relaxed">我们的饮食失调治疗结合戏剧治疗的创意探索、认知行为治疗的结构化介入，以及引导式自助的持续支援，让不同治疗方式能因应个人需要互相配合。透过兼顾情绪、心理及行为层面的支援，协助个人逐步建立更健康的饮食习惯，改善与身体及自我的关系，并朝向康复方向前进。</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-sky-50/80 backdrop-blur-md text-gray-600 py-12 border-t border-sky-100 text-center text-xs">
+    <p>&copy; 2026 戏剧治疗湾有限公司 | 电话：01223 912627 | 电邮：dramatherapybay@gmail.com</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.scroll-animate').forEach(el => observer.observe(el));
+    });
+
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', function() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
