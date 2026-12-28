@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于戏剧治疗 - 戏剧治疗湾有限公司</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .bg-gradient-btn { background: linear-gradient(135deg, #10B981 0%, #A855F7 100%); }
+    .text-gradient { background: linear-gradient(135deg, #059669 0%, #7C3AED 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .bg-calm-gradient { background: linear-gradient(180deg, #F8FAFC 0%, #F0FDF4 50%, #FAF5FF 100%); }
+
+    /* Scroll Animation Transition States */
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      will-change: opacity, transform;
+    }
+    .scroll-animate.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="zh-cn-index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="Untitled design (2).png" alt="Dramatherapy Bay Logo" class="h-14 sm:h-16 w-auto object-contain py-1">
+        <div>
+          <span class="text-base sm:text-lg font-bold text-gray-900 tracking-tight block leading-none">戏剧治疗湾</span>
+          <span class="text-[10px] text-gray-500 font-medium">有限公司</span>
+        </div>
+      </a>
+      
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-2.5 lg:gap-4 text-xs lg:text-sm font-semibold text-gray-600">
+        <a href="zh-cn-index.html" class="hover:text-emerald-600 transition whitespace-nowrap">主页</a>
+        <a href="zh-cn-about-dramatherapy.html" class="text-emerald-600 font-bold whitespace-nowrap">关于戏剧治疗</a>
+        <a href="zh-cn-about-lily.html" class="hover:text-emerald-600 transition whitespace-nowrap">关于 Lily</a>
+        <a href="zh-cn-services.html" class="hover:text-emerald-600 transition">服务</a>
+        <a href="zh-cn-innovation.html" class="hover:text-emerald-600 transition">创新发展</a>
+        <a href="zh-cn-resources.html" class="hover:text-emerald-600 transition">资源</a>
+        <a href="zh-cn-contact.html" class="hover:text-emerald-600 transition whitespace-nowrap">联系我们</a>
+        <span class="text-gray-300">|</span>
+        <a href="zh-about-dramatherapy.html" class="text-gray-500 hover:text-emerald-600 transition font-bold">繁</a>
+        <a href="about-dramatherapy.html" class="text-gray-500 hover:text-emerald-600 transition font-bold">EN</a>
+      </nav>
+      
+      <a href="zh-cn-contact.html" class="hidden sm:inline-flex shrink-0 px-3.5 py-2 rounded-full text-xs font-bold text-white bg-gradient-btn shadow-md hover:opacity-95 transition whitespace-nowrap">预约咨询</a>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" aria-label="切换导航选单" class="md:hidden p-2 rounded-lg text-gray-600 hover:text-emerald-600 hover:bg-slate-100 transition">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 px-4 pt-2 pb-6 space-y-3">
+      <a href="zh-cn-index.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">主页</a>
+      <a href="zh-cn-about-dramatherapy.html" class="block py-2 text-base font-bold text-emerald-600">关于戏剧治疗</a>
+      <a href="zh-cn-about-lily.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">关于 Lily</a>
+      <a href="zh-cn-services.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">服务</a>
+      <a href="zh-cn-innovation.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">创新发展</a>
+      <a href="zh-cn-resources.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">资源</a>
+      <a href="zh-cn-contact.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">联系我们</a>
+      <div class="pt-2 border-t border-gray-100 flex items-center gap-3">
+        <span class="text-xs text-gray-500 font-medium">切换语言：</span>
+        <a href="zh-about-dramatherapy.html" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">繁體中文</a>
+        <a href="about-dramatherapy.html" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">English</a>
+      </div>
+      <a href="zh-cn-contact.html" class="block text-center mt-4 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-btn shadow-md">预约咨询</a>
+    </div>
+  </header>
+
+  <main class="bg-calm-gradient py-12 min-h-screen">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+      <!-- What is Dramatherapy Section -->
+      <section class="bg-white p-8 sm:p-12 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 scroll-animate">
+        <div class="text-center mb-8">
+          <span class="text-emerald-600 font-bold text-xs tracking-wider uppercase bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">治疗取向</span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-3">甚么是 <span class="text-gradient">戏剧治疗？</span></h1>
+        </div>
+
+        <div class="space-y-4 text-gray-600 text-base leading-relaxed">
+          <p>
+            戏剧治疗是一种心理治疗。它通过创意、想象、游戏和多元的表达方式，帮助我们认识自己、理解自己的经历，并了解内心的感受与需要。
+          </p>
+          <p>
+            虽然名为“戏剧”治疗，但你不需要懂得演戏，不需要喜欢表演，也不需要任何艺术技巧。治疗中没有表演要求，你不用在任何人面前演出，也不必创作出符合特定标准的作品。
+          </p>
+          <p>
+            戏剧治疗的核心，是用不同方式去了解生活中正在发生的事、我们的感受，以及我们如何看待自己、如何与他人相处。
+          </p>
+          <p>
+            有时候，用语言谈论自己的经历并不容易。我们可能找不到合适的词语表达感受，可能被强烈的情绪淹没，也可能一直重复同样的想法，却不明白背后的原因。
+          </p>
+          <p>
+            戏剧治疗提供另一条探索的路。通过想象、意象、物件、故事和创意活动，我们可以慢慢表达那些单靠对话未必说得清的感受与经历，并从中发展出新的理解和看法。
+          </p>
+        </div>
+      </section>
+
+      <!-- A Holistic Approach to Healing Section -->
+      <section class="bg-white p-8 sm:p-12 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 space-y-8 scroll-animate">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-4 text-center">以整体为本的 <span class="text-gradient">治疗方式</span></h2>
+          <div class="space-y-4 text-gray-600 text-base leading-relaxed">
+            <p>
+              戏剧治疗不只关注思想和语言，也重视身体感受、情绪、想象力和个人的内心世界。你可以在治疗中从不同层面认识自己，探索内在经历，发现新的理解和可能。
+            </p>
+            <p>
+              通过创意活动、游戏和故事探索，你可以在一段有支持的治疗关系中，按自己的步伐接触较困难的情绪、生命经历和人际关系，慢慢提升对自己的觉察。
+            </p>
+            <p>
+              治疗会运用多种创意技巧，例如角色扮演、即兴创作、讲故事和创意肢体活动。在治疗师的引导和陪伴下，你可以用适合自己的方式探索内心。
+            </p>
+            <p>
+              整个治疗过程由具备专业资格并已注册的治疗师带领。我们以合作、尊重和接纳为基础，建立一个安全且有支持的治疗空间。
+            </p>
+          </div>
+        </div>
+
+        <!-- Light Bright Soft Color Feature Box for Evidence-Based Practice -->
+        <div class="bg-gradient-to-r from-emerald-50/80 via-teal-50/50 to-purple-50/50 border border-emerald-100/80 p-6 rounded-2xl shadow-sm text-center">
+          <h3 class="text-xs font-bold text-emerald-700 uppercase tracking-widest mb-2">专业实践与研究基础</h3>
+          <p class="text-xs sm:text-sm text-gray-700 leading-relaxed max-w-2xl mx-auto">
+            戏剧治疗是受专业监管的心理治疗专业。在英国，戏剧治疗师必须向健康与护理专业委员会（Health and Care Professions Council，HCPC）注册，才能使用受监管的专业职衔。戏剧治疗广泛应用于医院、学校、社区服务和私人执业等不同环境，并因应不同群体的需要，发展出多样化的实践方式。
+          </p>
+
+          <div class="mt-4 pt-4 border-t border-emerald-100/60 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-gray-600">
+            <span class="bg-white px-3 py-1 rounded-full shadow-2xs border border-emerald-100">HCPC 专业监管</span>
+            <span class="text-emerald-400">•</span>
+            <span class="bg-white px-3 py-1 rounded-full shadow-2xs border border-emerald-100">以专业实践及研究为基础</span>
+            <span class="text-emerald-400">•</span>
+            <span class="bg-white px-3 py-1 rounded-full shadow-2xs border border-emerald-100">获国际专业团体认可</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Therapeutic Techniques (Grid Cards) -->
+      <section class="bg-white p-8 sm:p-12 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 scroll-animate">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2 text-center">常见的 <span class="text-gradient">治疗技巧</span></h2>
+        <p class="text-xs sm:text-sm text-gray-500 text-center mb-6">戏剧治疗会根据每个人的需要、治疗目标和当下的状态，灵活运用不同的创意媒介。以下是一些常见的探索方式：</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+            <h3 class="font-bold text-gray-900 text-sm mb-1">角色扮演</h3>
+            <p class="text-xs text-gray-600">通过探索不同的角色和处境，从多个角度理解自己与他人的经历，并尝试以不同方式回应生活中的情况。</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+            <h3 class="font-bold text-gray-900 text-sm mb-1">故事叙述</h3>
+            <p class="text-xs text-gray-600">通过创作、重述和探索故事，梳理个人经历、情绪和生命的意义。</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+            <h3 class="font-bold text-gray-900 text-sm mb-1">身体动作与表达</h3>
+            <p class="text-xs text-gray-600">运用身体动作和非语言表达，探索身体感受、情绪与自我觉察之间的联系。</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+            <h3 class="font-bold text-gray-900 text-sm mb-1">创意写作</h3>
+            <p class="text-xs text-gray-600">通过文字、书写和内心对话，整理并表达想法与感受，让较难理解的内在经验得以呈现和探索。</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+            <h3 class="font-bold text-gray-900 text-sm mb-1">沙盘及绘画</h3>
+            <p class="text-xs text-gray-600">运用沙盘、图像和象征性创作，呈现内心世界、感受，以及难以言喻的经历。</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+            <h3 class="font-bold text-gray-900 text-sm mb-1">隐喻与即兴创作</h3>
+            <p class="text-xs text-gray-600">通过象征、想象和即兴探索，发现新的视角，培养灵活的思考，加深对自身经验的理解。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Who Can Benefit? (Checklist) -->
+      <section class="bg-white p-8 sm:p-12 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 scroll-animate">
+        <div class="text-center mb-8">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2">谁适合接受戏剧治疗？</h2>
+          <p class="text-sm text-gray-600 max-w-2xl mx-auto">戏剧治疗适合不同年龄和背景的人士，特别是正面对情绪、心理、人际关系或生活转变等挑战的人。治疗的方向和方法，会根据每个人的需要、能力和个别情况调整。</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-700">
+          <div class="space-y-3 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+            <div class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold text-base">✓</span> <span>成瘾康复及戒瘾支持</span></div>
+            <div class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold text-base">✓</span> <span>焦虑及抑郁情绪</span></div>
+            <div class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold text-base">✓</span> <span>注意缺陷多动障碍（ADHD）及自闭症谱系相关需要</span></div>
+            <div class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold text-base">✓</span> <span>丧亲、失落及哀伤历程</span></div>
+            <div class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold text-base">✓</span> <span>认知功能障碍及痴呆症支持</span></div>
+            <div class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold text-base">✓</span> <span>沟通及表达方面的困难</span></div>
+          </div>
+          <div class="space-y-3 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+            <div class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold text-base">✓</span> <span>饮食困难及饮食失调</span></div>
+            <div class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold text-base">✓</span> <span>学习障碍及相关支持需要</span></div>
+            <div class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold text-base">✓</span> <span>人生转变及适应困难</span></div>
+            <div class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold text-base">✓</span> <span>人格障碍及相关的情绪与人际关系困难</span></div>
+            <div class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold text-base">✓</span> <span>创伤经历及创伤后应激障碍（PTSD）</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Professional Recognition Section (Moved to Bottom) -->
+      <section class="bg-white p-8 sm:p-12 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 text-center space-y-2 scroll-animate">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">专业认可与监管</h4>
+        <p class="text-xs text-gray-500 max-w-xl mx-auto leading-relaxed">
+          戏剧治疗在不同国家和地区都有各自的专业发展及认可制度。在英国，戏剧治疗师受健康与护理专业委员会（HCPC）监管，并有英国戏剧治疗师协会（BADth）等专业组织支持业界发展和专业实践。在北美，北美戏剧治疗协会（NADTA）则致力推动戏剧治疗的专业发展、教育及研究。
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-sky-50/80 backdrop-blur-md text-gray-600 py-12 border-t border-sky-100 text-center text-xs">
+    <p>&copy; 2026 戏剧治疗湾有限公司 | 电话：01223 912627 | 电邮：dramatherapybay@gmail.com</p>
+  </footer>
+
+  <!-- Scroll Animation Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          } else {
+            entry.target.classList.remove('is-visible');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.scroll-animate').forEach(el => {
+        observer.observe(el);
+      });
+    });
+
+    // Mobile Navigation Toggle
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', function() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
