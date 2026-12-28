@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>创新、研究与合作 - 戏剧治疗湾有限公司</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      will-change: opacity, transform;
+    }
+    .scroll-animate.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bg-gradient-btn { background: linear-gradient(135deg, #10B981 0%, #A855F7 100%); }
+    .text-gradient { background: linear-gradient(135deg, #059669 0%, #7C3AED 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .bg-blue-calm-gradient { background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 50%, #EEF2FF 100%); }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="zh-cn-index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="Untitled design (2).png" alt="戏剧治疗湾标志" class="h-14 sm:h-16 w-auto object-contain py-1">
+        <div>
+          <span class="text-base sm:text-lg font-bold text-gray-900 tracking-tight block leading-none">戏剧治疗湾</span>
+          <span class="text-[10px] text-gray-500 font-medium">有限公司</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-2.5 lg:gap-4 text-xs lg:text-sm font-semibold text-gray-600">
+        <a href="zh-cn-index.html" class="hover:text-emerald-600 transition whitespace-nowrap">主页</a>
+        <a href="zh-cn-about-dramatherapy.html" class="hover:text-emerald-600 transition whitespace-nowrap">关于戏剧治疗</a>
+        <a href="zh-cn-about-lily.html" class="hover:text-emerald-600 transition whitespace-nowrap">关于 Lily</a>
+        <a href="zh-cn-services.html" class="hover:text-emerald-600 transition">服务</a>
+        <a href="zh-cn-innovation.html" class="text-emerald-600 font-bold whitespace-nowrap">创新发展</a>
+        <a href="zh-cn-resources.html" class="hover:text-emerald-600 transition">资源</a>
+        <a href="zh-cn-contact.html" class="hover:text-emerald-600 transition whitespace-nowrap">联系我们</a>
+        <span class="text-gray-300">|</span>
+        <a href="zh-innovation.html" class="text-gray-500 hover:text-emerald-600 transition font-bold">繁</a>
+        <a href="./innovation.html" class="text-gray-500 hover:text-emerald-600 transition font-bold">EN</a>
+      </nav>
+
+      <a href="zh-cn-contact.html" class="hidden sm:inline-flex shrink-0 px-3.5 py-2 rounded-full text-xs font-bold text-white bg-gradient-btn shadow-md hover:opacity-95 transition whitespace-nowrap">预约咨询</a>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" aria-label="切换导航选单" class="md:hidden p-2 rounded-lg text-gray-600 hover:text-emerald-600 hover:bg-slate-100 transition">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 px-4 pt-2 pb-6 space-y-3">
+      <a href="zh-cn-index.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">主页</a>
+      <a href="zh-cn-about-dramatherapy.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">关于戏剧治疗</a>
+      <a href="zh-cn-about-lily.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">关于 Lily</a>
+      <a href="zh-cn-services.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">服务</a>
+      <a href="zh-cn-innovation.html" class="block py-2 text-base font-bold text-emerald-600">创新发展</a>
+      <a href="zh-cn-resources.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">资源</a>
+      <a href="zh-cn-contact.html" class="block py-2 text-base font-semibold text-gray-600 hover:text-emerald-600">联系我们</a>
+      <div class="pt-2 border-t border-gray-100 flex items-center gap-3">
+        <span class="text-xs text-gray-500 font-medium">切换语言：</span>
+        <a href="zh-innovation.html" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">繁體中文</a>
+        <a href="./innovation.html" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">English</a>
+      </div>
+      <a href="zh-cn-contact.html" class="block text-center mt-4 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-btn shadow-md">预约咨询</a>
+    </div>
+  </header>
+
+  <!-- Page Hero Header -->
+  <section class="py-16 lg:py-20 bg-gradient-to-b from-slate-50 to-white text-center scroll-animate">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4 tracking-tight">
+        创新、研究与 <span class="text-gradient">合作</span>
+      </h1>
+      <p class="text-emerald-700 font-bold text-base sm:text-xl max-w-3xl mx-auto">
+        探索治疗、创意与科技交汇之处的新可能
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content Cards -->
+  <main class="py-12 bg-blue-calm-gradient min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+      <!-- Box 1: Core Vision -->
+      <div class="bg-slate-50/80 p-8 sm:p-10 rounded-3xl border border-slate-100 shadow-lg shadow-slate-100 scroll-animate">
+        <div class="space-y-4 text-gray-700 text-sm sm:text-base leading-relaxed">
+          <p>
+            在戏剧治疗湾，我们相信心理支持不应局限于既有的方法，而应保持开放，接纳新的理念、观点和可能性。
+          </p>
+          <p>
+            除了日常的治疗工作，我们也积极探索创意取向、沉浸式科技和新兴数字工具，如何为情绪健康及心理支持带来更多可能。
+          </p>
+          <p>
+            我们的目标并不是以科技取代人与人之间的连结，而是探索科技如何成为额外的辅助途径，让人有更多机会接触和理解自己的经历、提升情绪觉察，并尝试与自己及周围世界相处的不同方式。
+          </p>
+        </div>
+      </div>
+
+      <!-- Box 2: Virtual Reality -->
+      <div class="bg-emerald-50/40 p-8 sm:p-10 rounded-3xl border border-emerald-100/60 shadow-lg shadow-slate-100 scroll-animate">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 mb-4">探索虚拟现实在治疗中的应用</h2>
+        <div class="space-y-4 text-gray-700 text-sm sm:text-base leading-relaxed">
+          <p>
+            我们正探索如何把虚拟现实（Virtual Reality，VR）作为辅助资源，应用于不同的治疗情境。
+          </p>
+          <p>
+            在合适的情况下，治疗师可在治疗中引入引导式 VR 体验，作为自愿参与的辅助工具。无论是戏剧治疗、CBT-T 还是 GSH，我们都关注沉浸式体验如何创造更多探索机会，例如提升感官觉察、练习安定身心、放松，以及探索调节情绪的方法。
+          </p>
+          <p>
+            我们明白，科技辅助并不适合所有人。因此，是否使用 VR，必须考虑个人的需要、意愿、使用是否方便，以及临床上是否合适，并以治疗关系作为整个治疗过程的核心。
+          </p>
+        </div>
+      </div>
+
+      <!-- Box 3: Academic Collaboration & Research Areas -->
+      <div class="bg-white p-8 sm:p-10 rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-100 scroll-animate">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 mb-4">学术协作与项目发展</h2>
+        <p class="text-gray-700 text-sm sm:text-base leading-relaxed mb-6">
+          我们正通过与学术伙伴的交流和合作，逐步拓展这方面的探索，希望把心理治疗实践、学术研究与科技创新结合起来。
+        </p>
+
+        <h3 class="text-base sm:text-lg font-bold text-emerald-800 mb-4">持续探索的方向包括：</h3>
+
+        <div class="space-y-4">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+            <h4 class="font-bold text-gray-900 text-sm sm:text-base mb-1">情绪调节与焦虑管理</h4>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">探索创意及沉浸式干预方式，如何帮助提升情绪觉察，并支持焦虑的调适与管理。</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+            <h4 class="font-bold text-gray-900 text-sm sm:text-base mb-1">沉浸式及体验式科技</h4>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">研究虚拟环境和互动数字体验，如何与现有的心理及治疗方法相互配合。</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+            <h4 class="font-bold text-gray-900 text-sm sm:text-base mb-1">心理健康的创意取向</h4>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">探索戏剧治疗、身体经验、创意表达与新兴科技之间的关系，以及它们在心理健康支持上的应用潜力。</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+            <h4 class="font-bold text-gray-900 text-sm sm:text-base mb-1">应用研究与项目开发</h4>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">连结学术知识与实际应用，让研究成果切合个人、专业人士和社群的真实需要。</p>
+          </div>
+        </div>
+
+        <p class="text-gray-700 text-sm sm:text-base leading-relaxed mt-6">
+          以上方向仍在持续探索和发展中。我们期望通过跨领域合作，让不同的理念得到进一步的探索、评估，并以负责任的方式发展。
+        </p>
+      </div>
+
+      <!-- Box 4: Working Together -->
+      <div class="bg-purple-50/30 p-8 sm:p-10 rounded-3xl border border-purple-100/60 shadow-lg shadow-slate-100 scroll-animate">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 mb-4">携手合作</h2>
+        <div class="space-y-4 text-gray-700 text-sm sm:text-base leading-relaxed">
+          <p>
+            我们欢迎大学、学术研究人员、科技开发者、医疗专业人士、慈善团体和不同机构与我们交流，共同探索创新的心理健康支持方式。
+          </p>
+          <p>
+            我们尤其期待与拥有不同专长的伙伴合作，把临床及治疗的专业视角，与学术研究、科技创新和实际应用结合起来。
+          </p>
+          <p>
+            无论你有意探讨研究合作、共同开发项目、寻求资助机会，还是只是想交流一个共同关注的构想，都欢迎与我们联系。
+          </p>
+        </div>
+      </div>
+
+      <!-- Box 5: Looking Towards What Is Possible / CTA -->
+      <div class="bg-gradient-to-br from-emerald-50 via-purple-50/30 to-slate-50 p-8 sm:p-10 rounded-3xl border border-emerald-100 shadow-xl shadow-slate-100 text-center scroll-animate">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-4">探索更多可能</h2>
+        <p class="text-gray-700 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto mb-8">
+          我们相信，创新是一个持续探索、反思与协作的过程。结合治疗专业知识、创意实践和新兴科技，我们期望为理解及支持情绪健康开拓更多途径，也为心理治疗及身心健康服务的未来带来新的可能。
+        </p>
+
+        <div class="pt-6 border-t border-emerald-200/60">
+          <h3 class="text-lg font-bold text-emerald-900 mb-2">有兴趣与我们合作吗？</h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-6">欢迎就研究、跨界合作及未来发展项目与我们联系。</p>
+          <a href="zh-cn-contact.html" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-white bg-gradient-btn shadow-lg hover:opacity-95 transition font-semibold text-sm">
+            联系我们
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-sky-50/80 backdrop-blur-md text-gray-600 py-12 border-t border-sky-100 text-center text-xs">
+    <p>&copy; 2026 戏剧治疗湾有限公司 | 电话：01223 912627 | 电邮：dramatherapybay@gmail.com</p>
+  </footer>
+
+  <!-- Scroll Animation Script & Mobile Menu Toggle -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          } else {
+            entry.target.classList.remove('is-visible');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.scroll-animate').forEach(el => {
+        observer.observe(el);
+      });
+    });
+
+    // Mobile Navigation Toggle
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', function() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
